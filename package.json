@@ -1,0 +1,12 @@
+{
+  "name": "debi-examples",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "setup-env": "node scripts/setup-env.ts",
+    "test": "node --test \"tests/*.test.ts\""
+  },
+  "engines": {
+    "node": ">=22.18"
+  }
+}

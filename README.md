@@ -32,6 +32,14 @@ npm run dev
 Get sandbox keys at <https://debi.pro/dashboard/developers>. Sandbox keys
 (`sk_test_…`) talk to `api.debi-test.pro`; nothing real is charged.
 
+Trying several examples? Fill in your keys once at the repo root and let the
+script write every example's `.env.local`:
+
+```bash
+cp .env.example .env    # add your keys
+npm run setup-env       # -- --force overwrites existing .env.local files
+```
+
 To receive webhooks on your machine, use the [Debi CLI](https://github.com/debipro/cli):
 
 ```bash
