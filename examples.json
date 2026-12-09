@@ -44,7 +44,6 @@
         { "name": "DEBI_SECRET_KEY", "required": true, "secret": true },
         { "name": "NEXT_PUBLIC_DEBI_PUBLIC_KEY", "required": true, "secret": false },
         { "name": "DEBI_WEBHOOK_SECRET", "required": true, "secret": true },
-        { "name": "NEXT_PUBLIC_MERCADOPAGO_ENABLED", "required": false, "secret": false },
         { "name": "APP_URL", "required": false, "secret": false }
       ],
       "account_requirements": ["Mercado Pago gateway connected (only for the Mercado Pago option)"],
@@ -96,7 +95,6 @@
         { "name": "DEBI_SECRET_KEY", "required": true, "secret": true },
         { "name": "NEXT_PUBLIC_DEBI_PUBLIC_KEY", "required": true, "secret": false },
         { "name": "DEBI_WEBHOOK_SECRET", "required": true, "secret": true },
-        { "name": "MANAGE_LINK_SECRET", "required": true, "secret": true },
         { "name": "APP_URL", "required": false, "secret": false }
       ],
       "account_requirements": ["Billing portal enabled (only for the portal button)"],

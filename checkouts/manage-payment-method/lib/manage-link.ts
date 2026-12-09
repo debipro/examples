@@ -5,11 +5,24 @@ const DEFAULT_TTL_SECONDS = 7 * 24 * 60 * 60;
 /**
  * Signed, expiring tokens for "update your payment method" links, like the
  * ones you'd email to a customer whose card was rejected. The token carries
- * the Debi customer id; without MANAGE_LINK_SECRET nobody can forge one.
+ * the Debi customer id; without the link secret nobody can forge one.
  *
  * If your app has logins, you don't need this: take the customer id from the
  * signed-in user instead.
  */
+
+/**
+ * The key that signs manage links, derived from your Debi secret key so
+ * there's nothing else to configure. Rotating the Debi key invalidates every
+ * link already sent.
+ */
+export function manageLinkSecret(debiSecretKey: string | undefined = process.env.DEBI_SECRET_KEY): string {
+  if (!debiSecretKey) {
+    throw new Error("Missing DEBI_SECRET_KEY. Copy .env.example to .env.local and fill it in.");
+  }
+  return createHmac("sha256", debiSecretKey).update("manage-payment-method-link").digest("base64url");
+}
+
 export function createManageToken(
   customerId: string,
   secret: string,

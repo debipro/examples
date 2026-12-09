@@ -49,7 +49,7 @@ is to run [`subscription`](../subscription) or [`hosted-checkout`](../hosted-che
 
 ```bash
 npm install
-cp .env.example .env.local   # fill in the Debi keys and a random MANAGE_LINK_SECRET
+cp .env.example .env.local   # fill in the Debi keys
 npm run dev                  # http://localhost:3000
 npm run link -- CSxxxxxxxx   # prints http://localhost:3000/manage/<token>
 ```
@@ -96,7 +96,7 @@ npm test   # webhook signature, link tokens, labels
 ## Going to production
 
 - [ ] Live keys (`sk_live_…`, `pk_live_…`) in your host's environment variables.
-- [ ] A long random `MANAGE_LINK_SECRET`. Rotating it invalidates every link already sent.
+- [ ] Links are signed with a key derived from `DEBI_SECRET_KEY`: rotating that key invalidates every link already sent.
 - [ ] `APP_URL` set to the public URL, so generated links and the portal's return URL are right.
 - [ ] A webhook endpoint in Debi pointing to `https://<your-domain>/api/webhooks`,
       with its signing secret in `DEBI_WEBHOOK_SECRET`.

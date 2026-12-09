@@ -71,7 +71,7 @@ The `--webhook-secret` value must match `DEBI_WEBHOOK_SECRET` in `.env.local`.
    3-digit CVV. You should land on `/orders/<id>` with "¡Listo! Recibimos tu pago."
 3. **CBU:** pick CBU in the payment element. The order stays "Estamos
    procesando tu pago" until a `payment.*` webhook settles it.
-4. **Mercado Pago:** set `NEXT_PUBLIC_MERCADOPAGO_ENABLED=true`. Your sandbox
+4. **Mercado Pago:** set `MERCADOPAGO_ENABLED = true` in `lib/product.ts`. Your sandbox
    account needs a Mercado Pago gateway connected with a *test seller* user,
    and you pay with a different *test buyer* user (see the guide
    "Pagos con redirección y `return_url`" in <https://debi.pro/docs>).

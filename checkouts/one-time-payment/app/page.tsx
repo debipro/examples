@@ -1,4 +1,4 @@
-import { formatAmount, PRODUCT } from "@/lib/product";
+import { formatAmount, MERCADOPAGO_ENABLED, PRODUCT } from "@/lib/product";
 import { CheckoutForm } from "./checkout-form";
 
 export default function Home() {
@@ -11,7 +11,7 @@ export default function Home() {
       </header>
       <section className="card">
         <h2>Tus datos y el pago</h2>
-        <CheckoutForm mercadoPagoEnabled={process.env.NEXT_PUBLIC_MERCADOPAGO_ENABLED === "true"} />
+        <CheckoutForm mercadoPagoEnabled={MERCADOPAGO_ENABLED} />
       </section>
     </>
   );

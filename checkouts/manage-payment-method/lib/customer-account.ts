@@ -1,5 +1,5 @@
 import { debi, type DebiCustomer, type DebiPaymentMethod, type DebiSubscription } from "@/lib/debi";
-import { readManageToken } from "@/lib/manage-link";
+import { manageLinkSecret, readManageToken } from "@/lib/manage-link";
 
 /** Subscriptions that still charge, so they should follow the customer's new payment method. */
 const CHARGING_STATUSES = new Set(["active", "paused", "incomplete"]);
@@ -12,11 +12,7 @@ export type CustomerAccount = {
 
 /** Resolves a manage-link token to a Debi customer id, or null when it isn't valid. */
 export function customerIdFromToken(token: string): string | null {
-  const secret = process.env.MANAGE_LINK_SECRET;
-  if (!secret) {
-    throw new Error("Missing MANAGE_LINK_SECRET. Copy .env.example to .env.local and fill it in.");
-  }
-  return readManageToken(token, secret);
+  return readManageToken(token, manageLinkSecret());
 }
 
 export async function loadCustomerAccount(customerId: string): Promise<CustomerAccount> {
