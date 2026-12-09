@@ -1,0 +1,22 @@
+# Debi examples
+
+> Working reference apps for integrating Debi (Argentine payments platform: cards, CBU direct debit, Mercado Pago, subscriptions) into landings, web apps and checkouts. Next.js + TypeScript, Spanish UI, English docs. Start from the closest example instead of writing an integration from scratch.
+
+## Start here
+
+- [Agent guide](AGENTS.md): how to pick an example and the rules every Debi integration follows
+- [Example manifest](examples.json): machine-readable list with use cases, endpoints, webhooks and env vars
+- [Conventions](docs/conventions.md): structure every example follows
+
+## Checkout examples
+
+- [Hosted checkout](checkouts/hosted-checkout/README.md): redirect to Debi's checkout; one-time payments, subscriptions, free-amount donations
+- [One-time payment](checkouts/one-time-payment/README.md): embedded card/CBU form, binary mode, Mercado Pago redirect
+- [Subscription](checkouts/subscription/README.md): plans, embedded form, instant first payment, renewals by webhook
+- [Manage payment method](checkouts/manage-payment-method/README.md): signed self-service link to replace a card or CBU, billing portal
+
+## Debi references
+
+- [API reference](https://debi.pro/docs/api)
+- [Guides](https://debi.pro/docs)
+- [Debi CLI](https://github.com/debipro/cli)

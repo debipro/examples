@@ -1,0 +1,106 @@
+{
+  "schema_version": 1,
+  "repository": "https://github.com/debipro/examples",
+  "docs": "https://debi.pro/docs",
+  "api_reference": "https://debi.pro/docs/api",
+  "examples": [
+    {
+      "id": "hosted-checkout",
+      "path": "checkouts/hosted-checkout",
+      "title": "Hosted checkout",
+      "summary": "Redirect to Debi's hosted checkout for one-time payments, subscriptions and free-amount donations. No payment form to build.",
+      "integration": "hosted",
+      "use_cases": [
+        "payment link", "landing de pago", "pago único", "suscripción", "membresía",
+        "donación", "donación mensual", "donaciones recurrentes", "monto libre", "checkout alojado"
+      ],
+      "stack": ["nextjs", "react", "node"],
+      "payment_methods": ["card", "cbu", "account-enabled"],
+      "debi_api": ["POST /v1/sessions", "GET /v1/sessions/{id}", "GET /v1/payments/{id}", "GET /v1/subscriptions/{id}"],
+      "webhooks": ["checkout.session.*", "payment.*", "subscription.*"],
+      "env": [
+        { "name": "DEBI_SECRET_KEY", "required": true, "secret": true },
+        { "name": "DEBI_WEBHOOK_SECRET", "required": true, "secret": true },
+        { "name": "APP_URL", "required": false, "secret": false }
+      ],
+      "account_requirements": [],
+      "status": "beta"
+    },
+    {
+      "id": "one-time-payment",
+      "path": "checkouts/one-time-payment",
+      "title": "One-time payment",
+      "summary": "Payment landing with an embedded card/CBU form (debi-js), instant card answers with binary mode, and Mercado Pago redirect.",
+      "integration": "embedded",
+      "use_cases": [
+        "landing de pago", "formulario de checkout", "pago único", "venta de producto", "cobro de factura",
+        "entrada", "curso", "mercado pago", "3ds", "binary mode"
+      ],
+      "stack": ["nextjs", "react", "node"],
+      "payment_methods": ["card", "cbu", "mercadopago"],
+      "debi_api": ["POST /v1/customers", "POST /v1/payment_methods", "POST /v1/payments", "GET /v1/payments/{id}"],
+      "webhooks": ["payment.*"],
+      "env": [
+        { "name": "DEBI_SECRET_KEY", "required": true, "secret": true },
+        { "name": "NEXT_PUBLIC_DEBI_PUBLIC_KEY", "required": true, "secret": false },
+        { "name": "DEBI_WEBHOOK_SECRET", "required": true, "secret": true },
+        { "name": "NEXT_PUBLIC_MERCADOPAGO_ENABLED", "required": false, "secret": false },
+        { "name": "APP_URL", "required": false, "secret": false }
+      ],
+      "account_requirements": ["Mercado Pago gateway connected (only for the Mercado Pago option)"],
+      "status": "beta"
+    },
+    {
+      "id": "subscription",
+      "path": "checkouts/subscription",
+      "title": "Subscription",
+      "summary": "Plan selection, customer form and embedded card/CBU capture, subscription with an instant first card payment, status page and webhook sync of renewals.",
+      "integration": "embedded",
+      "use_cases": [
+        "suscripción", "planes", "saas", "membresía", "club", "cobro recurrente",
+        "débito automático", "donaciones recurrentes", "cuota mensual", "plan anual"
+      ],
+      "stack": ["nextjs", "react", "node"],
+      "payment_methods": ["card", "cbu"],
+      "debi_api": [
+        "POST /v1/customers", "POST /v1/payment_methods/{id}/attach", "POST /v1/subscriptions",
+        "GET /v1/subscriptions/{id}", "GET /v1/payments/{id}"
+      ],
+      "webhooks": ["subscription.*", "payment.*"],
+      "env": [
+        { "name": "DEBI_SECRET_KEY", "required": true, "secret": true },
+        { "name": "NEXT_PUBLIC_DEBI_PUBLIC_KEY", "required": true, "secret": false },
+        { "name": "DEBI_WEBHOOK_SECRET", "required": true, "secret": true }
+      ],
+      "account_requirements": [],
+      "status": "beta"
+    },
+    {
+      "id": "manage-payment-method",
+      "path": "checkouts/manage-payment-method",
+      "title": "Manage payment method",
+      "summary": "Self-service page, reached with a signed link, to replace a customer's card or CBU across their subscriptions, or open Debi's billing portal.",
+      "integration": "embedded",
+      "use_cases": [
+        "gestión de medios de pago", "actualizar tarjeta", "cambiar medio de pago", "tarjeta vencida",
+        "recuperar cobros rechazados", "autoservicio", "portal de facturación", "billing portal"
+      ],
+      "stack": ["nextjs", "react", "node"],
+      "payment_methods": ["card", "cbu"],
+      "debi_api": [
+        "GET /v1/customers/{id}", "GET /v1/customers/{id}/payment_methods", "GET /v1/subscriptions",
+        "POST /v1/payment_methods/{id}/attach", "PUT /v1/subscriptions/{id}", "POST /v1/billing_portal/sessions"
+      ],
+      "webhooks": ["payment_method.*", "subscription.updated"],
+      "env": [
+        { "name": "DEBI_SECRET_KEY", "required": true, "secret": true },
+        { "name": "NEXT_PUBLIC_DEBI_PUBLIC_KEY", "required": true, "secret": false },
+        { "name": "DEBI_WEBHOOK_SECRET", "required": true, "secret": true },
+        { "name": "MANAGE_LINK_SECRET", "required": true, "secret": true },
+        { "name": "APP_URL", "required": false, "secret": false }
+      ],
+      "account_requirements": ["Billing portal enabled (only for the portal button)"],
+      "status": "beta"
+    }
+  ]
+}
