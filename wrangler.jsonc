@@ -1,0 +1,21 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // Public demo of every example. Cloudflare Workers Builds deploys each push to main.
+  // Not part of any integration: copy the example folders, not this file.
+  "name": "debi-examples",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [{ "pattern": "examples.debi.pro", "custom_domain": true }],
+  // DEBI_SECRET_KEY and DEBI_WEBHOOK_SECRET are Worker secrets.
+  // NEXT_PUBLIC_DEBI_PUBLIC_KEY is a build variable: Next.js inlines it when it builds.
+  "vars": {
+    "APP_URL": "https://examples.debi.pro"
+  }
+}
