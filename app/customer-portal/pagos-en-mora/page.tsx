@@ -1,3 +1,4 @@
+import { connection } from "next/server";
 import { debi, type DebiPayment } from "@/lib/debi";
 import { formatAmount } from "@/lib/format";
 import { overdueEmail, SENDER_NAME } from "@/app/customer-portal/overdue-email";
@@ -8,6 +9,8 @@ import { overdueEmail, SENDER_NAME } from "@/app/customer-portal/overdue-email";
  * here we take the latest rejected payment in your account and show the email.
  */
 export default async function OverduePaymentsPage() {
+  // Reads your account on every request; without this, Next.js renders the page once at build time.
+  await connection();
   const [payment] = await debi.get<DebiPayment[]>("/payments?status=rejected&limit=1");
 
   return (

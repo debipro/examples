@@ -1,4 +1,5 @@
 import { redirect } from "next/navigation";
+import { connection } from "next/server";
 import { createManageToken, manageLinkSecret } from "@/app/customer-portal/manage-link";
 import { customerWithSubscription } from "@/app/customer-portal/portal";
 
@@ -8,6 +9,8 @@ import { customerWithSubscription } from "@/app/customer-portal/portal";
  * link instead, and this page doesn't exist.
  */
 export default async function DemoManageLink() {
+  // Reads your account on every request; without this, Next.js renders the page once at build time.
+  await connection();
   const customer = await customerWithSubscription();
   if (!customer) {
     return (
