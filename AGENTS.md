@@ -1,11 +1,11 @@
 # Agent guide: building with Debi from these examples
 
 You're probably here because a developer asked you to build something like
-"una landing de donaciones recurrentes con Debi". This repo has working
-reference apps. Start from the closest one instead of writing the integration
-from scratch.
+"una landing de donaciones recurrentes con Debi". This repo is one Next.js app
+with working reference flows, one folder per flow under `app/`. Read the
+closest one instead of writing the integration from scratch.
 
-## 1. Pick the example
+## 1. Pick the flow
 
 Read [`examples.json`](./examples.json) and match the request against
 `use_cases` and `summary`. Rules of thumb:
@@ -15,21 +15,36 @@ Read [`examples.json`](./examples.json) and match the request against
 | Least code, payment link, "no quiero armar el formulario", free-amount donation | `hosted-checkout` |
 | One product or invoice on their own page, Mercado Pago, instant card answer | `one-time-payment` |
 | Plans, memberships, monthly/yearly billing, recurring donations with fixed amounts | `subscription` |
-| Update card, expired card, rejected renewal, billing page | `manage-payment-method` |
+| Customer portal, billing page, update card, expired card, rejected renewal, late-payment email | `customer-portal` |
 
 Combine them when needed: a donations site is often `hosted-checkout` or
-`subscription` for signup plus `manage-payment-method` for card updates.
+`subscription` for signup plus `customer-portal` for card updates and
+rejected payments.
 
-## 2. Get the code into the user's project
+## 2. Read the flow, then adapt it
 
-- New project: copy the example folder (with the Debi CLI, once available:
-  `debi examples init <id>`), then `npm install`.
-- Existing Next.js project: copy `lib/debi.ts`, `lib/webhook-signature.ts`, the
-  route handlers and the components you need. Keep the file boundaries.
+Everything a flow needs is in `app/<id>/`: its pages, its route handlers
+(`app/<id>/api/…`), its rules and its webhook handler (`webhook.ts`). The
+flow's `README.md` lists the files in reading order. The only shared code is:
+
+- `lib/debi.ts`: server-side API client and response types.
+- `lib/webhook-signature.ts`: `Debi-Signature` verification.
+- `lib/debi-js.ts` and `components/payment-method-form.tsx`: the browser SDK
+  that tokenizes cards and CBUs.
+- `app/api/webhooks/route.ts`: the one webhook endpoint; it verifies the
+  signature and calls each flow's `webhook.ts`.
+
+Adapt to the user's project rather than copying this app:
+
+- Next.js project: copy the shared files above and the flow's files, then
+  change the URLs (`/one-time-payment/...`) to the user's routes.
 - Another stack (Express, Laravel, plain PHP…): port the route handlers. They're
   plain `fetch` calls; the request bodies and the order of calls are what matter.
+- Persistence: these flows keep no database and read state back from Debi.
+  The user's app has one; each flow's `README.md` says what to store.
 
-Then read the example's own `README.md` and `AGENTS.md`.
+`components/example-shell.tsx` (the menu around the flows) and `examples.json`
+are for browsing this repo. Don't copy them into the user's project.
 
 ## 3. Rules that apply to every Debi integration
 
@@ -52,8 +67,8 @@ Then read the example's own `README.md` and `AGENTS.md`.
 
 ## 4. Verify
 
-In the example folder: `npm test`, `npm run typecheck`, `npm run build`. Then
-follow the README's "Test it" section with sandbox keys, and use
+At the repo root: `npm test`, `npm run typecheck`, `npm run build`. Then
+follow the flow README's "Test it" section with sandbox keys, and use
 `debi events tail --forward-to http://localhost:3000/api/webhooks --webhook-secret <secret>`
 to see webhooks arrive.
 
@@ -63,3 +78,21 @@ Use the API reference (<https://debi.pro/docs/api>) and keep the same structure:
 a server-side call in a route handler, a webhook that re-reads the resource,
 and status rules in a pure function with a test. Don't invent endpoints or
 fields. If something isn't in the reference, ask the user.
+
+<!-- BEGIN:nextjs-agent-rules -->
+
+## This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->
+
+<!-- BEGIN:nextjs-agent-upgrade -->
+
+## Next.js upgrade reminders
+
+Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+
+<!-- END:nextjs-agent-upgrade -->

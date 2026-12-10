@@ -1,0 +1,454 @@
+/*
+ * Debi's look (debipro/marketing DESIGN.md): green and green-black lead,
+ * green-tinted grays carry the content, flat 16px cards and 10px controls.
+ * Parque Chas is private, so headings use the condensed fallback.
+ */
+:root {
+  --debi-green: #69ea98;
+  --debi-green-strong: #4acd76;
+  --debi-black: #161817;
+  --debi-yellow: #e0f467;
+  --debi-red: #f46554;
+  --gray-10: #f2f3f2;
+  --gray-20: #e6e8e7;
+  --gray-30: #cdd2cf;
+  --gray-70: #6b7670;
+  --gray-90: #3e4440;
+
+  /* The Debi payment element reads these, so one place re-themes both. */
+  --color-primary: var(--debi-green);
+  --color-primary-text: var(--debi-black);
+  --color-text: var(--debi-black);
+  --color-muted: var(--gray-70);
+  --color-border: var(--gray-20);
+  --color-background: var(--gray-10);
+
+  font-family: Avenir, "Avenir Next", system-ui, sans-serif;
+  line-height: 1.5;
+  color: var(--color-text);
+  background: var(--color-background);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+.container {
+  width: 100%;
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 40px 16px 64px;
+  display: grid;
+  align-content: start;
+  gap: 20px;
+}
+
+/* Sandbox helper, not part of any integration: dashed so it doesn't read as the merchant's UI. */
+.test-cards {
+  display: grid;
+  gap: 12px;
+  padding: 16px 20px;
+  border: 1px dashed var(--gray-30);
+  border-radius: 16px;
+  background: rgb(224 244 103 / 0.25);
+}
+
+.test-cards code {
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.test-cards button {
+  min-height: 40px;
+  padding: 8px 16px;
+}
+
+/* The examples menu. Not part of any integration. */
+.shell {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 260px 1fr;
+}
+
+.shell-nav {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+  padding: 28px 16px;
+  background: #fff;
+  border-right: 1px solid var(--color-border);
+}
+
+.shell-brand {
+  font-family: "Avenir Next Condensed", "Avenir Next", Avenir, system-ui, sans-serif;
+  font-stretch: 75%;
+  font-weight: 600;
+  font-size: 1.6rem;
+  line-height: 1;
+  margin: 0 12px 32px;
+}
+
+.shell-nav .eyebrow {
+  margin: 0 12px 8px;
+}
+
+.shell-nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 2px;
+}
+
+.shell-nav a {
+  display: block;
+  padding: 10px 12px;
+  border-radius: 10px;
+  text-decoration: none;
+}
+
+.shell-nav a:hover {
+  background: var(--gray-10);
+}
+
+.shell-nav a[aria-current="page"] {
+  background: var(--debi-green);
+  font-weight: 600;
+}
+
+.shell-main {
+  min-width: 0;
+  padding: 28px 32px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.shell-header {
+  display: flex;
+  gap: 24px;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.shell-header h1 {
+  font-size: 2.2rem;
+  margin-bottom: 8px;
+}
+
+.shell-header .button {
+  flex-shrink: 0;
+  min-height: 44px;
+  padding: 10px 18px;
+}
+
+.shell-meta {
+  font-size: 0.85rem;
+  margin-top: 8px;
+}
+
+/* Product mockups are the only elevated things on a Debi page. */
+.shell-preview {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  border-radius: 24px;
+  overflow: hidden;
+  background: var(--color-background);
+  box-shadow: 0 24px 60px rgb(22 24 23 / 0.12);
+}
+
+.shell-chrome {
+  display: flex;
+  gap: 6px;
+  padding: 12px 16px;
+  background: #fff;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.shell-chrome span {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--gray-30);
+}
+
+@media (max-width: 800px) {
+  .shell {
+    grid-template-columns: 1fr;
+  }
+
+  .shell-nav {
+    position: static;
+    height: auto;
+  }
+
+  .shell-main {
+    padding: 16px;
+  }
+}
+
+h1,
+h2 {
+  font-family: "Avenir Next Condensed", "Avenir Next", Avenir, system-ui, sans-serif;
+  font-stretch: 75%;
+  font-weight: 600;
+  line-height: 1;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: 2.4rem;
+  margin: 0;
+}
+
+h2 {
+  font-size: 1.5rem;
+  margin: 0 0 4px;
+}
+
+a {
+  color: inherit;
+}
+
+code {
+  font-size: 0.9em;
+}
+
+.card {
+  background: #fff;
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+  padding: 24px;
+  display: grid;
+  gap: 12px;
+}
+
+.muted {
+  color: var(--color-muted);
+  margin: 0;
+  max-width: 60ch;
+}
+
+.amount {
+  font-size: 2rem;
+  font-weight: 700;
+  margin: 0;
+}
+
+form {
+  display: grid;
+  gap: 16px;
+}
+
+label {
+  display: grid;
+  gap: 6px;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+input[type="text"],
+input[type="email"] {
+  font: inherit;
+  font-size: 16px;
+  min-height: 48px;
+  padding: 10px 14px;
+  border: 1px solid var(--gray-30);
+  border-radius: 10px;
+  background: #fff;
+}
+
+input[type="text"]:focus,
+input[type="email"]:focus {
+  outline: none;
+  border-color: var(--debi-green-strong);
+  box-shadow: 0 0 0 3px rgb(74 205 118 / 0.3);
+}
+
+fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  gap: 16px;
+}
+
+fieldset label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 500;
+}
+
+.button,
+button {
+  font: inherit;
+  font-size: 16px;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  min-height: 48px;
+  border: 0;
+  border-radius: 10px;
+  padding: 12px 24px;
+  color: var(--color-primary-text);
+  background: var(--color-primary);
+}
+
+.button:hover,
+button:hover {
+  background: var(--debi-green-strong);
+}
+
+.button.secondary,
+button.secondary {
+  color: var(--debi-black);
+  background: transparent;
+  border: 1px solid var(--debi-black);
+}
+
+.button.secondary:hover,
+button.secondary:hover {
+  background: var(--gray-10);
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.error {
+  margin: 0;
+  padding-left: 10px;
+  border-left: 3px solid var(--debi-red);
+  font-weight: 500;
+}
+
+.badge {
+  justify-self: start;
+  margin: 0;
+  padding: 8px 12px;
+  border-radius: 10px;
+  font-weight: 600;
+  background: var(--gray-10);
+}
+
+.badge.success {
+  background: rgb(105 234 152 / 0.35);
+}
+
+.badge.warning {
+  background: rgb(224 244 103 / 0.6);
+}
+
+.badge.danger {
+  background: rgb(244 101 84 / 0.2);
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.stack {
+  display: grid;
+  gap: 16px;
+}
+
+ul {
+  margin: 0;
+  padding-left: 20px;
+}
+
+pre {
+  margin: 0;
+  padding: 12px;
+  border-radius: 10px;
+  background: var(--gray-10);
+  overflow-x: auto;
+}
+
+.eyebrow {
+  margin: 0;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-muted);
+}
+
+/* Product mockups are the only elevated things on a Debi page. */
+.email {
+  background: #fff;
+  border-radius: 24px;
+  box-shadow: 0 24px 60px rgb(22 24 23 / 0.12);
+  overflow: hidden;
+}
+
+.email-headers {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 6px 16px;
+  margin: 0;
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--color-border);
+  font-size: 0.9rem;
+}
+
+.email-headers dt {
+  color: var(--color-muted);
+}
+
+.email-headers dd {
+  margin: 0;
+}
+
+.email-body {
+  display: grid;
+  gap: 12px;
+  padding: 24px;
+}
+
+.email-body p {
+  margin: 0;
+  max-width: 60ch;
+}
+
+.email-body .button {
+  justify-self: start;
+}
+
+button.mercadopago {
+  color: #fff;
+  background: #009ee3;
+}
+
+button.mercadopago:hover {
+  background: #0088c7;
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--color-muted);
+}
+
+.divider::before,
+.divider::after {
+  content: "";
+  flex: 1;
+  border-top: 1px solid var(--color-border);
+}

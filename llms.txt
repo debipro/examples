@@ -1,19 +1,25 @@
 # Debi examples
 
-> Working reference apps for integrating Debi (Argentine payments platform: cards, CBU direct debit, Mercado Pago, subscriptions) into landings, web apps and checkouts. Next.js + TypeScript, Spanish UI, English docs. Start from the closest example instead of writing an integration from scratch.
+> Working reference flows for integrating Debi (Argentine payments platform: cards, CBU direct debit, Mercado Pago, subscriptions) into landings, web apps and checkouts. One Next.js + TypeScript app, one folder per flow under app/, Spanish UI, English docs. Read the closest flow instead of writing an integration from scratch.
 
 ## Start here
 
-- [Agent guide](AGENTS.md): how to pick an example and the rules every Debi integration follows
+- [Agent guide](AGENTS.md): how to pick a flow, what's shared, and the rules every Debi integration follows
 - [Example manifest](examples.json): machine-readable list with use cases, endpoints, webhooks and env vars
-- [Conventions](docs/conventions.md): structure every example follows
+- [Conventions](docs/conventions.md): structure every flow follows
 
-## Checkout examples
+## Checkout flows
 
-- [Hosted checkout](checkouts/hosted-checkout/README.md): redirect to Debi's checkout; one-time payments, subscriptions, free-amount donations
-- [One-time payment](checkouts/one-time-payment/README.md): embedded card/CBU form, binary mode, Mercado Pago redirect
-- [Subscription](checkouts/subscription/README.md): plans, embedded form, instant first payment, renewals by webhook
-- [Manage payment method](checkouts/manage-payment-method/README.md): signed self-service link to replace a card or CBU, billing portal
+- [Hosted checkout](app/hosted-checkout/README.md): redirect to Debi's checkout; one-time payments, subscriptions, free-amount donations
+- [One-time payment](app/one-time-payment/README.md): embedded card/CBU form, binary mode, Mercado Pago redirect
+- [Subscription](app/subscription/README.md): plans, embedded form, instant first payment, renewals by webhook
+- [Customer portal](app/customer-portal/README.md): Debi's customer portal, signed self-service link to replace a card or CBU, late-payment email to the hosted payment page
+
+## Shared code
+
+- [API client](lib/debi.ts): server-side fetch client and response types
+- [Webhook signature](lib/webhook-signature.ts): Debi-Signature verification
+- [Webhook endpoint](app/api/webhooks/route.ts): verifies events and calls each flow's webhook.ts
 
 ## Debi references
 
