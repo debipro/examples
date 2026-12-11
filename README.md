@@ -28,6 +28,9 @@ cp .env.example .env   # add your sk_test_ and pk_test_ keys
 npm run dev            # http://localhost:3000
 ```
 
+With the [Debi CLI](https://github.com/debipro/cli), `debi examples init` does
+the download and writes `.env` with your sandbox keys.
+
 Get sandbox keys at <https://debi.pro/dashboard/developers>. Sandbox keys
 (`sk_test_…`) talk to `api.debi-test.pro`; nothing real is charged.
 
