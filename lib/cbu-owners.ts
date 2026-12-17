@@ -20,7 +20,7 @@ export type IdentifiedCbu = {
  * What to tell a customer whose DNI or CUIT isn't an owner of the account.
  * It doesn't name the owners: anyone can type an alias in a public form.
  */
-export const NOT_THE_OWNER = "La cuenta no está a nombre del DNI o CUIT que ingresaste. Usá una cuenta propia.";
+export const NOT_THE_OWNER = "La cuenta no está a nombre del DNI o CUIT que ingresaste. Usá una cuenta propia o mandanos un mail a miempresa@test.com con tu DNI para verificar tu caso.";
 
 /** Owners Debi identified for a CBU payment method. Empty when identification isn't available. */
 export function cbuOwners(method: IdentifiedCbu): CbuOwner[] {
