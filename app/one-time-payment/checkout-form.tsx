@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { useRef, useState, type FormEvent } from "react";
 import { PaymentMethodForm, type PaymentMethodFormHandle } from "@/components/payment-method-form";
 import { TestCards } from "@/components/test-cards";
+import type { DebiPaymentMethodType } from "@/lib/debi-js";
 
 type Method = "debi_element" | "mercadopago";
 
@@ -17,6 +18,7 @@ type PaymentResponse = {
 export function CheckoutForm({ mercadoPagoEnabled }: { mercadoPagoEnabled: boolean }) {
   const router = useRouter();
   const paymentForm = useRef<PaymentMethodFormHandle>(null);
+  const [methodType, setMethodType] = useState<DebiPaymentMethodType>("card");
   const [error, setError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState<Method | null>(null);
 
@@ -86,8 +88,8 @@ export function CheckoutForm({ mercadoPagoEnabled }: { mercadoPagoEnabled: boole
         </>
       )}
 
-      <PaymentMethodForm ref={paymentForm} />
-      <TestCards />
+      <PaymentMethodForm ref={paymentForm} onTypeChange={setMethodType} />
+      <TestCards type={methodType} />
 
       {error && <p className="error">{error}</p>}
       <button type="submit" value="debi_element" disabled={submitting !== null}>

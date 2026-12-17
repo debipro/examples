@@ -4,10 +4,12 @@ import { useRouter } from "next/navigation";
 import { useRef, useState } from "react";
 import { PaymentMethodForm, type PaymentMethodFormHandle } from "@/components/payment-method-form";
 import { TestCards } from "@/components/test-cards";
+import type { DebiPaymentMethodType } from "@/lib/debi-js";
 
 export function UpdatePaymentMethod({ token }: { token: string }) {
   const router = useRouter();
   const paymentForm = useRef<PaymentMethodFormHandle>(null);
+  const [methodType, setMethodType] = useState<DebiPaymentMethodType>("card");
   const [message, setMessage] = useState<{ kind: "success" | "error"; text: string } | null>(null);
   const [saving, setSaving] = useState(false);
 
@@ -40,8 +42,8 @@ export function UpdatePaymentMethod({ token }: { token: string }) {
 
   return (
     <div className="stack">
-      <PaymentMethodForm ref={paymentForm} />
-      <TestCards />
+      <PaymentMethodForm ref={paymentForm} onTypeChange={setMethodType} />
+      <TestCards type={methodType} />
       {message && <p className={message.kind === "success" ? "badge success" : "error"}>{message.text}</p>}
       <button type="button" onClick={save} disabled={saving}>
         {saving ? "Guardando…" : "Guardar medio de pago"}

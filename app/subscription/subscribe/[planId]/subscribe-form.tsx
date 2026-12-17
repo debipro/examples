@@ -4,10 +4,12 @@ import { useRouter } from "next/navigation";
 import { useRef, useState, type FormEvent } from "react";
 import { PaymentMethodForm, type PaymentMethodFormHandle } from "@/components/payment-method-form";
 import { TestCards } from "@/components/test-cards";
+import type { DebiPaymentMethodType } from "@/lib/debi-js";
 
 export function SubscribeForm({ planId }: { planId: string }) {
   const router = useRouter();
   const paymentForm = useRef<PaymentMethodFormHandle>(null);
+  const [methodType, setMethodType] = useState<DebiPaymentMethodType>("card");
   const [error, setError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
 
@@ -57,8 +59,8 @@ export function SubscribeForm({ planId }: { planId: string }) {
         DNI o CUIT
         <input type="text" name="identificationNumber" inputMode="numeric" pattern="[0-9]{7,11}" required />
       </label>
-      <PaymentMethodForm ref={paymentForm} />
-      <TestCards />
+      <PaymentMethodForm ref={paymentForm} onTypeChange={setMethodType} />
+      <TestCards type={methodType} />
       {error && <p className="error">{error}</p>}
       <button type="submit" disabled={submitting}>
         {submitting ? "Procesando…" : "Confirmar suscripción"}
