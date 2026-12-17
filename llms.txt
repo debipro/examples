@@ -19,6 +19,7 @@
 
 - [API client](lib/debi.ts): server-side fetch client and response types
 - [Webhook signature](lib/webhook-signature.ts): Debi-Signature verification
+- [CBU owners](lib/cbu-owners.ts): checks that the customer's DNI or CUIT owns an identified CBU or alias
 - [Webhook endpoint](app/api/webhooks/route.ts): verifies events and calls each flow's webhook.ts
 
 ## Debi references

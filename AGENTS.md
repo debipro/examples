@@ -29,6 +29,7 @@ flow's `README.md` lists the files in reading order. The only shared code is:
 
 - `lib/debi.ts`: server-side API client and response types.
 - `lib/webhook-signature.ts`: `Debi-Signature` verification.
+- `lib/cbu-owners.ts`: whether the customer's DNI or CUIT owns an identified CBU.
 - `lib/debi-js.ts` and `components/payment-method-form.tsx`: the browser SDK
   that tokenizes cards and CBUs.
 - `app/api/webhooks/route.ts`: the one webhook endpoint; it verifies the
@@ -54,6 +55,10 @@ are for browsing this repo. Don't copy them into the user's project.
 - **Card and CBU data never touch the user's server.** Tokenize in the browser
   with debi-js (`https://js.debi.pro/v1/`) and send only the token id.
 - **Amounts are decided on the server**, from the user's own catalog or database.
+- **CBU owners are read on the server.** With identification the payment
+  element takes a CBU or an alias, but the token leaves the owners out. Read
+  them from `GET /payment_methods/{id}` with the secret key, and never echo
+  them to a public form: anyone can type someone else's alias.
 - **A redirect back from Debi is not proof of payment.** Re-read the payment,
   session or subscription with the API, or wait for the webhook, before
   fulfilling an order.

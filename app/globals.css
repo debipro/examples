@@ -47,26 +47,38 @@ body {
   gap: 20px;
 }
 
-/* Sandbox helper, not part of any integration: dashed so it doesn't read as the merchant's UI. */
+/* Sandbox helper, not part of any integration. */
 .test-cards {
   display: grid;
-  gap: 12px;
-  padding: 16px 20px;
-  border: 1px dashed var(--gray-30);
-  border-radius: 16px;
-  background: rgb(224 244 103 / 0.25);
+  gap: 8px;
+  font-size: 0.875rem;
 }
 
-.test-cards code {
-  font-size: 1rem;
+.test-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+button.test-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 0;
+  padding: 8px 14px;
+  font-size: 0.875rem;
+  text-align: left;
+  color: var(--debi-black);
+  background: #fff;
+  border: 1px solid var(--gray-30);
+}
+
+button.test-chip:hover {
+  background: var(--gray-10);
+}
+
+.test-chip code {
   font-weight: 600;
-  letter-spacing: 0.04em;
-  white-space: nowrap;
-}
-
-.test-cards button {
-  min-height: 40px;
-  padding: 8px 16px;
 }
 
 /* The examples menu. Not part of any integration. */

@@ -63,7 +63,9 @@ open <http://localhost:3000/subscription>. Webhooks arrive at the shared
 1. Open <http://localhost:3000/subscription>, pick **Profesional** and fill in a name, an
    email and a DNI (`30111222` works).
 2. Pay with the sandbox card `4242 4242 4242 4242`, any future date, any CVV.
-   `4000 0000 0000 0002` is rejected for insufficient funds.
+   `4000 0000 0000 0002` is rejected for insufficient funds. To pay with a
+   CBU, pick CBU and type the alias `juan.perez` with the DNI `12345678`; with
+   another DNI the form refuses the account and nothing is created.
 3. You land on `/subscription/subscriptions/SB…`: "Tu suscripción está activa" and the next
    charge date. The last payment line shows the first charge.
 4. Cancel it with `debi subscriptions cancel SB…` (the id is in the URL). The
@@ -71,7 +73,7 @@ open <http://localhost:3000/subscription>. Webhooks arrive at the shared
    `[access] …`; reload the page and it shows "Esta suscripción ya no está activa".
 
 `npm test` at the repo root covers the status mapping and billing day
-(`status.test.ts`) and the webhook signature.
+(`status.test.ts`), the CBU owner check and the webhook signature.
 
 ## Adapt it to your project
 
@@ -81,6 +83,11 @@ open <http://localhost:3000/subscription>. Webhooks arrive at the shared
 - **Free trial:** send `start_date` (a future `YYYY-MM-DD`) in
   `api/subscriptions/route.ts` and drop `first_payment_in_binary_mode`.
 - **Fixed duration:** send `count` (for example `12` payments).
+- **CBU owner check:** with identification, the CBU field also takes an alias
+  and Debi looks up the account owners. `api/subscriptions/route.ts` reads
+  them with the secret key and refuses a CBU that isn't in the name of the DNI
+  or CUIT the customer typed (`/lib/cbu-owners.ts`). Drop the check if you
+  accept third-party accounts.
 - **Accounts:** this flow keeps no database and creates a Debi customer per
   signup. The subscription id travels in the URL and `metadata.plan_id` says
   which plan it is. If your users log in, store the Debi `customer_id` and
@@ -93,6 +100,8 @@ open <http://localhost:3000/subscription>. Webhooks arrive at the shared
 ## Going to production
 
 - [ ] Live keys (`sk_live_…`, `pk_live_…`) in your host's environment variables.
+- [ ] CBU identification enabled on your live account (ask Debi support), or
+      remove `identification` from `components/payment-method-form.tsx`.
 - [ ] A webhook endpoint in Debi pointing to `https://<your-domain>/api/webhooks`,
       with its signing secret in `DEBI_WEBHOOK_SECRET`.
 - [ ] Your users in your database, with an idempotent `updateAccess`.
@@ -106,7 +115,8 @@ Paths in this folder unless they start with `/`.
 |---|---|
 | `page.tsx`, `plans.ts` | Plan selection, plans and prices |
 | `subscribe/[planId]/` | Signup page and form (debi-js) |
-| `api/subscriptions/route.ts` | Customer, default payment method, subscription |
+| `api/subscriptions/route.ts` | CBU owner check, customer, default payment method, subscription |
+| `/lib/cbu-owners.ts` | Whether a DNI or CUIT owns the identified CBU (pure, tested) |
 | `subscriptions/[id]/page.tsx`, `subscription-status.tsx` | Status page with polling |
 | `api/subscriptions/[id]/route.ts` | Re-reads the subscription while the status page waits |
 | `subscriptions.ts` | Reads this shop's subscriptions and their latest payment, access updates |

@@ -50,7 +50,10 @@ export function PaymentMethodForm({ ref }: { ref: Ref<PaymentMethodFormHandle> }
               },
             },
           })
-          .create("payment-method", { defaultType: "card", strict: true });
+          // With identification the CBU field also takes an alias, and Debi looks up the account
+          // owners. The token leaves them out; your server reads them with the secret key.
+          // The account needs CBU identification enabled.
+          .create("payment-method", { defaultType: "card", strict: true, methods: { cbu: { identification: true } } });
         paymentElement.on("change", (state) => setError(state.error?.message ?? null));
         paymentElement.mount(mountTarget.current);
         client.current = debi;

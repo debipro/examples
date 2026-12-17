@@ -13,6 +13,14 @@ test("CBUs show their bank when Debi knows it", () => {
   assert.equal(paymentMethodLabel({ type: "cbu", cbu: { last_four_digits: "1234" } }), "CBU •••• 1234");
 });
 
+test("identified CBUs show their owners", () => {
+  const owners = [{ id: "30712345671", display_name: "Ferretería del Norte S.A." }, { id: "20123456786", display_name: "Juan Pérez" }];
+  assert.equal(
+    paymentMethodLabel({ type: "cbu", cbu: { bank: "Banco Macro S.A.", last_four_digits: "0025", identification: { owners } } }),
+    "CBU Banco Macro S.A. •••• 0025 · Ferretería del Norte S.A. y Juan Pérez",
+  );
+});
+
 test("other types fall back to a readable name", () => {
   assert.equal(paymentMethodLabel({ type: "mercadopago" }), "Mercado Pago");
   assert.equal(paymentMethodLabel({ type: "cvu" }), "CVU");

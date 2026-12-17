@@ -1,6 +1,7 @@
 import { findPlan } from "@/app/subscription/plans";
 import { billingDayOfMonth } from "@/app/subscription/status";
-import { debi, DebiApiError, type DebiCustomer, type DebiSubscription } from "@/lib/debi";
+import { cbuOwners, isOwnedBy, NOT_THE_OWNER } from "@/lib/cbu-owners";
+import { debi, DebiApiError, type DebiCustomer, type DebiPaymentMethod, type DebiSubscription } from "@/lib/debi";
 
 type SubscribeRequest = {
   planId: string;
@@ -30,6 +31,14 @@ export async function POST(request: Request) {
   }
 
   try {
+    if (body.paymentMethodType === "cbu") {
+      // Debi identified the account owners when the CBU or alias was tokenized; only the secret key can read them.
+      const method = await debi.get<DebiPaymentMethod>(`/payment_methods/${encodeURIComponent(body.paymentMethodId)}`);
+      if (!isOwnedBy(cbuOwners(method), body.identificationNumber)) {
+        return Response.json({ error: NOT_THE_OWNER }, { status: 422 });
+      }
+    }
+
     const customer = await debi.post<DebiCustomer>("/customers", {
       name: body.name.trim(),
       email: body.email.trim(),

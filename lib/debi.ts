@@ -14,6 +14,8 @@ export type DebiCustomer = {
   name: string | null;
   email: string | null;
   default_payment_method_id: string | null;
+  /** DNI or CUIT. */
+  identification_number?: string | null;
 };
 
 export type DebiPaymentMethod = {
@@ -29,6 +31,8 @@ export type DebiPaymentMethod = {
   cbu?: {
     bank?: string | null;
     last_four_digits?: string | null;
+    /** Account owners, with CBU identification. Only when read with the secret key. */
+    identification?: { owners?: { id?: string | null; display_name?: string | null }[] | null } | null;
   } | null;
 };
 
