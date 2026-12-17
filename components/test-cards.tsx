@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import type { DebiPaymentMethodType } from "@/lib/debi-js";
 
 type Sample = { value: string; label: string };
 
@@ -22,9 +23,11 @@ const TEST_ALIASES: Sample[] = [
 
 /**
  * Sandbox helper for trying the examples. It isn't part of any integration
- * and only shows with a sandbox publishable key (`pk_test_…`).
+ * and only shows with a sandbox publishable key (`pk_test_…`). It shows the
+ * samples for the payment method selected in the element, or all of them when
+ * the customer picks it on Debi's hosted page.
  */
-export function TestCards() {
+export function TestCards({ type }: { type?: DebiPaymentMethodType }) {
   const [copied, setCopied] = useState<string | null>(null);
   if (!process.env.NEXT_PUBLIC_DEBI_PUBLIC_KEY?.startsWith("pk_test_")) {
     return null;
@@ -49,12 +52,15 @@ export function TestCards() {
     );
   }
 
+  const cards = type !== "cbu";
+  const aliases = type !== "card";
   return (
     <aside className="test-cards" aria-label="Datos de prueba">
       <p className="muted">¿No tenés uno a mano? Copiá uno de prueba (sandbox):</p>
-      {chips(TEST_CARDS)}
-      {chips(TEST_ALIASES)}
-      <p className="muted">Tarjetas: cualquier vencimiento futuro y código. Alias: usá el DNI o CUIT del titular.</p>
+      {cards && chips(TEST_CARDS)}
+      {aliases && chips(TEST_ALIASES)}
+      {cards && <p className="muted">Tarjetas: cualquier vencimiento futuro y cualquier código de seguridad.</p>}
+      {aliases && <p className="muted">Alias: usá el DNI o CUIT del titular.</p>}
     </aside>
   );
 }
