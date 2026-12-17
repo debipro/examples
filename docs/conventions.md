@@ -19,7 +19,7 @@ app/<flow-id>/
 
 `<flow-id>` is kebab-case and matches the `id` in `examples.json`. Shared
 code lives in `lib/` (API client, webhook signature, debi-js loader, amount
-format) and `components/` (payment-method element). Nothing else is shared.
+format, CBU owner check) and `components/` (payment-method element). Nothing else is shared.
 
 ## Rules
 

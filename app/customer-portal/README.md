@@ -102,7 +102,10 @@ first. Webhooks arrive at the shared `/api/webhooks`, which calls
    subscriptions and payment methods.
 3. Enter a new card (sandbox card `4242 4242 4242 4242`) and click **Guardar
    medio de pago**. The page reloads with the new card as "Principal" and every
-   subscription showing it.
+   subscription showing it. A CBU or alias is saved only if the customer's DNI
+   or CUIT owns the account: for a customer created with DNI `12345678`,
+   `juan.perez` is saved and listed as "CBU … · Juan Pérez", and `maria.lopez`
+   is refused.
 4. Change one letter of the token in the URL: the page says the link expired.
 5. Open `/customer-portal/pagos-en-mora`. You see the email for your latest rejected payment;
    **Pagar ahora** opens Debi's page to pay it again.
@@ -123,6 +126,11 @@ tokens and labels (the `*.test.ts` files here) and the webhook signature.
 - **Sending the link:** call `createManageToken(customerId, secret)` from your
   backend and email the URL. Links expire after 7 days by default.
 - **Which subscriptions move:** `CHARGING_STATUSES` in `customer-account.ts`.
+- **CBU owner check:** with identification, Debi looks up the owners of a new
+  CBU or alias. `api/payment-method/route.ts` refuses it unless the customer's
+  `identification_number` owns the account (`/lib/cbu-owners.ts`), and
+  `labels.ts` shows the owners next to the CBU. Drop the check if you accept
+  third-party accounts.
 - **Old payment methods:** they stay attached. Call
   `POST /payment_methods/{id}/detach` if you want only one on file.
 - **Portal only:** if Debi's portal is enough, keep `page.tsx` and
@@ -140,6 +148,8 @@ tokens and labels (the `*.test.ts` files here) and the webhook signature.
 - [ ] A webhook endpoint in Debi pointing to `https://<your-domain>/api/webhooks`,
       with its signing secret in `DEBI_WEBHOOK_SECRET`.
 - [ ] The billing portal enabled on your Debi account, if you use it.
+- [ ] CBU identification enabled on your live account (ask Debi support), or
+      remove `identification` from `components/payment-method-form.tsx`.
 
 ## Files
 
@@ -154,10 +164,11 @@ Paths in this folder unless they start with `/`.
 | `manage/page.tsx` | Demo: signs a link for a customer and opens it |
 | `manage/[token]/page.tsx` | Subscriptions, payment methods, update form, portal button |
 | `manage/[token]/update-payment-method.tsx` | debi-js form that posts the new method |
-| `api/payment-method/route.ts` | Attaches the new method as default, updates subscriptions |
+| `api/payment-method/route.ts` | Checks the CBU owner, attaches the new method as default, updates subscriptions |
+| `/lib/cbu-owners.ts` | Whether a DNI or CUIT owns the identified CBU (pure, tested) |
 | `customer-account.ts` | Token → customer, load account, replace payment method |
 | `manage-link.ts`, `/scripts/create-manage-link.ts` | Signed link tokens and a CLI to print one |
-| `labels.ts` | "Visa •••• 4242" and status labels (pure, tested) |
+| `labels.ts` | "Visa •••• 4242", CBU owners and status labels (pure, tested) |
 | `pagos-en-mora/page.tsx` | Latest rejected payment and the email that points to its hosted page |
 | `overdue-email.ts` | The email's copy (pure, tested) |
 | `webhook.ts` | Logs payment-method events |

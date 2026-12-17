@@ -1,5 +1,6 @@
 import { customerIdFromToken, replacePaymentMethod } from "@/app/customer-portal/customer-account";
-import { DebiApiError } from "@/lib/debi";
+import { cbuOwners, isOwnedBy, NOT_THE_OWNER } from "@/lib/cbu-owners";
+import { debi, DebiApiError, type DebiCustomer, type DebiPaymentMethod } from "@/lib/debi";
 
 type UpdateRequest = {
   /** The manage-link token from the URL. The customer id comes from it, never from the body. */
@@ -19,6 +20,14 @@ export async function POST(request: Request) {
   }
 
   try {
+    const [customer, method] = await Promise.all([
+      debi.get<DebiCustomer>(`/customers/${encodeURIComponent(customerId)}`),
+      debi.get<DebiPaymentMethod>(`/payment_methods/${encodeURIComponent(body.paymentMethodId)}`),
+    ]);
+    // Debi identified the account owners when the CBU or alias was tokenized; only the secret key can read them.
+    if (method.type === "cbu" && customer.identification_number && !isOwnedBy(cbuOwners(method), customer.identification_number)) {
+      return Response.json({ error: NOT_THE_OWNER }, { status: 422 });
+    }
     return Response.json(await replacePaymentMethod(customerId, body.paymentMethodId));
   } catch (error) {
     console.error(`[payment-method] could not replace the payment method for customer ${customerId}: ${error}`);

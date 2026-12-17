@@ -1,9 +1,11 @@
 /** How payment methods and subscriptions are shown to the customer. Pure, so it's easy to test. */
 
+import { cbuOwners, ownerNames, type IdentifiedCbu } from "../../lib/cbu-owners.ts";
+
 export type PaymentMethodSummary = {
   type: string;
   card?: { name?: string | null; network?: string | null; last_four_digits?: string | null } | null;
-  cbu?: { bank?: string | null; last_four_digits?: string | null } | null;
+  cbu?: ({ bank?: string | null; last_four_digits?: string | null } & IdentifiedCbu["cbu"]) | null;
 };
 
 export function paymentMethodLabel(method: PaymentMethodSummary): string {
@@ -13,7 +15,9 @@ export function paymentMethodLabel(method: PaymentMethodSummary): string {
   }
   if (method.type === "cbu") {
     const bank = method.cbu?.bank ? `CBU ${method.cbu.bank}` : "CBU";
-    return withLastFour(bank, method.cbu?.last_four_digits);
+    const label = withLastFour(bank, method.cbu?.last_four_digits);
+    const owners = ownerNames(cbuOwners(method));
+    return owners ? `${label} · ${owners}` : label;
   }
   if (method.type === "mercadopago") {
     return "Mercado Pago";

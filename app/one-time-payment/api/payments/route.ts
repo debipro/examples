@@ -1,4 +1,5 @@
 import { appUrl } from "@/lib/app-url";
+import { cbuOwners, isOwnedBy, NOT_THE_OWNER } from "@/lib/cbu-owners";
 import { debi, DebiApiError, type DebiCustomer, type DebiPayment, type DebiPaymentMethod } from "@/lib/debi";
 import { orderFromPayment } from "@/app/one-time-payment/orders";
 import { PRODUCT } from "@/app/one-time-payment/product";
@@ -30,6 +31,14 @@ export async function POST(request: Request) {
   }
 
   try {
+    if (body.method === "debi_element" && body.paymentMethodType === "cbu") {
+      // Debi identified the account owners when the CBU or alias was tokenized; only the secret key can read them.
+      const method = await debi.get<DebiPaymentMethod>(`/payment_methods/${encodeURIComponent(body.paymentMethodId!)}`);
+      if (!isOwnedBy(cbuOwners(method), body.identificationNumber)) {
+        return Response.json({ error: NOT_THE_OWNER }, { status: 422 });
+      }
+    }
+
     const customer = await debi.post<DebiCustomer>("/customers", {
       name: body.name.trim(),
       email: body.email.trim(),

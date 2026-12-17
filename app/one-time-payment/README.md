@@ -55,8 +55,11 @@ open <http://localhost:3000/one-time-payment>. Webhooks arrive at the shared
    (`30111222` works).
 2. **Card:** use the sandbox card `4242 4242 4242 4242`, any future date, any
    3-digit CVV (`4000 0000 0000 0002` is rejected for insufficient funds). You should land on `/one-time-payment/payment?payment_id=PY…` with "¡Listo! Recibimos tu pago."
-3. **CBU:** pick CBU in the payment element. The page stays on "Estamos
-   procesando tu pago" until a `payment.*` webhook settles it.
+3. **CBU or alias:** pick CBU in the payment element and type the alias
+   `juan.perez` with the DNI `12345678`. The page stays on "Estamos procesando
+   tu pago" until a `payment.*` webhook settles it. With another DNI, for
+   example `30111222`, the form answers "La cuenta no está a nombre del DNI o
+   CUIT que ingresaste" and nothing is created.
 4. **Mercado Pago:** click "Pagar con Mercado Pago". Your sandbox account needs a
    Mercado Pago gateway connected with a *test seller* user (without one, set
    `MERCADOPAGO_ENABLED = false` in `product.ts`), and you pay with a
@@ -65,8 +68,8 @@ open <http://localhost:3000/one-time-payment>. Webhooks arrive at the shared
 5. Check the CLI terminal: each event shows `forwarded to … (HTTP 200)`, and the
    app logs `[one-time-payment] payment.updated PY… → paid` and `[fulfil] …`.
 
-`npm test` at the repo root covers the status mapping (`status.test.ts`) and
-the webhook signature.
+`npm test` at the repo root covers the status mapping (`status.test.ts`), the
+CBU owner check and the webhook signature.
 
 ## Adapt it to your project
 
@@ -78,6 +81,11 @@ the webhook signature.
   payment id on it. Then fill in `fulfillOrder` in `orders.ts`, which the
   webhook calls once the payment is approved.
 - **Status rules:** `status.ts`. Deliver the product only on `paid`.
+- **CBU owner check:** with identification, the CBU field also takes an alias
+  and Debi looks up the account owners. `api/payments/route.ts` reads them with
+  the secret key and refuses a CBU that isn't in the name of the DNI or CUIT
+  the customer typed (`/lib/cbu-owners.ts`). Drop the check if you accept
+  third-party accounts.
 - **Customer reuse:** this example creates a Debi customer per order. If your
   users have accounts, store the Debi `customer_id` on the user and reuse it.
 - **Look and feel:** `app/globals.css` at the repo root. The payment element takes
@@ -90,6 +98,8 @@ the webhook signature.
 ## Going to production
 
 - [ ] Live keys (`sk_live_…`, `pk_live_…`) in your host's environment variables.
+- [ ] CBU identification enabled on your live account (ask Debi support), or
+      remove `identification` from `components/payment-method-form.tsx`.
 - [ ] A webhook endpoint in Debi pointing to `https://<your-domain>/api/webhooks`,
       with its signing secret in `DEBI_WEBHOOK_SECRET`.
 - [ ] Your orders in your database, with an idempotent `fulfillOrder`.
@@ -104,7 +114,8 @@ Paths in this folder unless they start with `/`.
 |---|---|
 | `page.tsx`, `checkout-form.tsx` | Landing and checkout form |
 | `/components/payment-method-form.tsx` | Mounts debi-js and tokenizes card/CBU |
-| `api/payments/route.ts` | Creates customer and payment, binary-mode fallback |
+| `api/payments/route.ts` | Checks the CBU owner, creates customer and payment, binary-mode fallback |
+| `/lib/cbu-owners.ts` | Whether a DNI or CUIT owns the identified CBU (pure, tested) |
 | `payment/page.tsx`, `order-status.tsx` | Result page and Mercado Pago/3DS `return_url` |
 | `api/payments/[id]/route.ts` | Re-reads the payment while the result page waits |
 | `orders.ts` | Reads this shop's payments, builds what the page shows, fulfilment |
