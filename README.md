@@ -18,18 +18,31 @@ Codex…) to read and adapt. If you're an agent, read [`AGENTS.md`](./AGENTS.md)
 
 The same list, machine-readable, is in [`examples.json`](./examples.json).
 
+## Start
+
+With the [Debi CLI](https://github.com/debipro/cli):
+
+```bash
+brew install debipro/tap/debi
+debi login                              # your sandbox key, sk_test_...
+debi skills install                     # teach your AI agent to build with Debi
+debi examples init my-landing --publishable-key pk_test_...
+```
+
+`debi examples init` downloads this app and writes `.env` with your sandbox
+keys. To build your own flow, ask your agent for what you need, for example
+"una landing de donaciones mensuales con Debi". Full guide:
+[Ejemplos y skills para agentes](https://debi.pro/docs/implementacion/cli/ejemplos-y-skills).
+
 ## Run it
 
 ```bash
-git clone https://github.com/debipro/examples.git
+git clone https://github.com/debipro/examples.git   # or: debi examples init
 cd examples
 npm install
 cp .env.example .env   # add your sk_test_ and pk_test_ keys
 npm run dev            # http://localhost:3000
 ```
-
-With the [Debi CLI](https://github.com/debipro/cli), `debi examples init` does
-the download and writes `.env` with your sandbox keys.
 
 Get sandbox keys at <https://debi.pro/dashboard/developers>. Sandbox keys
 (`sk_test_…`) talk to `api.debi-test.pro`; nothing real is charged.
